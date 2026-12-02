@@ -6,3 +6,6 @@ __pycache__/
 *.tmp
 .DS_Store
 .env*.local
+MASTER_PROMPT.md
+preview/backup/
+data/leaderboard.json
