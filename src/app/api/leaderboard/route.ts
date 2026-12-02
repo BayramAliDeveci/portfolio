@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { promises as fs } from "fs";
+import os from "os";
 import path from "path";
 
 type GameKey = "reaction" | "clicks";
@@ -11,7 +12,9 @@ interface LeaderboardEntry {
 
 type LeaderboardData = Record<GameKey, LeaderboardEntry[]>;
 
-const DATA_FILE = path.join(process.cwd(), "data", "leaderboard.json");
+const DATA_FILE = process.env.VERCEL
+  ? path.join(os.tmpdir(), "leaderboard.json")
+  : path.join(process.cwd(), "data", "leaderboard.json");
 const NAME_RE = /^[0-9A-Za-zÇĞİÖŞÜçğıöşü_.\- ]{2,16}$/;
 const TOP_N = 10;
 

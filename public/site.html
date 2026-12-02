@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bayram Ali Deveci — Kişisel Vitrin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --canvas: #0a0c10;
+      --surface: #12161f;
+      --surface-dark: #0b0e14;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-hover: rgba(255, 255, 255, 0.18);
+      --text: #f4f6fa;
+      --muted: #94a3b8;
+      --muted-dim: #64748b;
+      --crimson: #ff2442;
+      --solar: #ff6b00;
+      --telemetry: #38bdf8;
+      --volt: #d9ff00;
+      --emerald: #34d399;
+      --font-display: "Space Grotesk", system-ui, sans-serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+
+    html { scroll-behavior: smooth; background-color: var(--canvas); color: var(--text); }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background-color: var(--canvas);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(255, 36, 66, 0.14), transparent 70%),
+        radial-gradient(ellipse 60% 45% at 85% 20%, rgba(255, 107, 0, 0.08), transparent 65%);
+      background-size: 28px 28px, 100% 100%, 100% 100%;
+      overflow-x: hidden;
+      padding: 16px 0 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: rgba(255, 36, 66, 0.32); color: #fff; }
+
+    .container { width: 100%; max-width: 1152px; margin: 0 auto; padding: 0 20px; }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 2.5px; width: 100%; z-index: 90;
+      background: linear-gradient(90deg, var(--crimson), var(--solar), var(--volt));
+      transform-origin: left; transform: scaleX(0); pointer-events: none;
+      box-shadow: 0 0 12px rgba(255, 36, 66, 0.7);
+    }
+
+    /* Confetti / Spark FX Layer */
+    #fx-canvas {
+      position: fixed; inset: 0; width: 100%; height: 100%; z-index: 80;
+      pointer-events: none;
+    }
+
+    /* Navbar */
+    .navbar-wrap { position: sticky; top: 16px; z-index: 40; margin-bottom: 36px; }
+    .navbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(14, 17, 24, 0.85);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: var(--font-display); font-size: 14px; font-weight: 700; transition: border-color 0.2s ease;
+    }
+    .brand:hover .brand-badge { border-color: rgba(255, 36, 66, 0.65); }
+    .brand-dot { color: var(--crimson); }
+    .brand-name { font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      padding: 6px 14px; border-radius: 12px; font-size: 14px; font-weight: 500;
+      color: #cbd5e1; text-decoration: none; transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-links a:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+    .nav-links a.active {
+      background: rgba(255, 36, 66, 0.14); color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255, 36, 66, 0.35);
+    }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .sfx-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.03);
+      color: var(--muted); font-size: 14px; cursor: pointer; transition: all 0.18s ease;
+    }
+    .sfx-btn:hover { color: #fff; border-color: rgba(255, 255, 255, 0.22); }
+    .sfx-btn.on { color: var(--volt); border-color: rgba(217, 255, 0, 0.35); background: rgba(217, 255, 0, 0.08); }
+    .lang-switch {
+      display: inline-flex; align-items: center; padding: 3px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.03);
+    }
+    .lang-btn {
+      padding: 4px 9px; border-radius: 9px; border: none; background: transparent;
+      color: var(--muted); font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .lang-btn:hover { color: #fff; }
+    .lang-btn.active { background: var(--crimson); color: #fff; box-shadow: 0 4px 12px rgba(255, 36, 66, 0.35); }
+    .clock-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.03);
+      font-family: var(--font-mono); font-size: 12px; color: #cbd5e1;
+      cursor: pointer; transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .clock-pill:hover { border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.07); }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 999px; background: var(--emerald);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.7); animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.92); } }
+
+    /* ===== Separated Sections Architecture ===== */
+    .page-sections { display: flex; flex-direction: column; gap: 60px; }
+
+    .section-block { display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 92px; }
+
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; padding: 0 4px;
+    }
+    .section-head-left { display: flex; flex-direction: column; gap: 5px; }
+    .section-title { font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: -0.025em; color: #fff; }
+    .section-sub { font-size: 13.5px; color: var(--muted); }
+
+    /* Independent Floating Cards */
+    .card {
+      position: relative; overflow: hidden; border-radius: 24px;
+      background: var(--surface); border: 1px solid var(--border); padding: 28px;
+      box-shadow: 0 22px 46px -26px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.25s ease, box-shadow 0.3s ease, transform 0.28s ease;
+      animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0;
+      pointer-events: none; transition: opacity 0.3s ease;
+      background: radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 36, 66, 0.13), rgba(255, 107, 0, 0.05) 35%, transparent 70%);
+    }
+    .card:hover::before { opacity: 1; }
+    .card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 30px 58px -24px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .card-inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+
+    @keyframes cardEnter { from { opacity: 0; transform: translateY(18px) scale(0.985); } to { opacity: 1; transform: none; } }
+
+    .eyebrow {
+      font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .text-crimson { color: var(--crimson); }
+    .text-solar { color: var(--solar); }
+    .text-telemetry { color: var(--telemetry); }
+    h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.025em; color: #fff; }
+
+    /* Grids inside sections (generous gaps so each block stands alone) */
+    .info-row-top { display: grid; grid-template-columns: 7fr 5fr; gap: 28px; align-items: stretch; }
+    .info-row-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
+    .exp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+    .social-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+
+    /* Hero */
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.04);
+      font-size: 12px; font-weight: 500; color: #e2e8f0;
+    }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .hero-body { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 28px; padding: 14px 0; }
+    .hero-title { font-size: clamp(2.35rem, 4.8vw, 3.7rem); line-height: 1.03; font-weight: 700; }
+    .hero-gradient {
+      background: linear-gradient(90deg, #ff2442 0%, #ff6b00 55%, #fbbf24 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-lead { margin-top: 14px; max-width: 640px; font-size: 16.5px; line-height: 1.62; color: #cbd5e1; }
+    /* Interactive Ripple & Pill Micro-Pop */
+    .ripple-host { position: relative; overflow: hidden; }
+    .ripple-ring {
+      position: absolute; border-radius: 999px; pointer-events: none;
+      background: rgba(255, 255, 255, 0.32); transform: scale(0);
+      animation: rippleOut 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes rippleOut {
+      to { transform: scale(3.2); opacity: 0; }
+    }
+
+    .emblem-box {
+      position: relative; width: 126px; height: 126px; border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1); background: #0d1017;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .emblem-box:hover { border-color: rgba(255, 36, 66, 0.5); box-shadow: 0 0 28px rgba(255, 36, 66, 0.18); transform: scale(1.04); }
+    .emblem-box.spin { transform: rotate(360deg) scale(1.08); }
+
+    .pill-primary, .pill-domain {
+      cursor: pointer; user-select: none;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .pill-primary:hover, .pill-domain:hover { transform: translateY(-2px); border-color: rgba(255, 36, 66, 0.65); box-shadow: 0 6px 16px rgba(255, 36, 66, 0.18); }
+    .pill-primary.pop, .pill-domain.pop { transform: scale(0.92); background: rgba(255, 36, 66, 0.25); }
+
+    /* Scroll reveal polish */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.in-view { opacity: 1; transform: none; }
+
+    .emblem-box::after { content: ""; position: absolute; inset: 8px; border-radius: 16px; border: 1px dashed rgba(255, 36, 66, 0.35); }
+    .emblem-dot {
+      position: absolute; top: -4px; right: -4px; width: 12px; height: 12px; border-radius: 999px;
+      background: var(--crimson); box-shadow: 0 0 16px var(--crimson);
+    }
+    .emblem-mono { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: #fff; }
+    .emblem-sub { margin-top: 2px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em; color: var(--muted); }
+    .hero-footer {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+      padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 16px; border: none;
+      background: var(--crimson); color: #fff; font-family: var(--font-sans); font-size: 14px; font-weight: 600;
+      text-decoration: none; cursor: pointer; box-shadow: 0 10px 28px rgba(255, 36, 66, 0.28);
+      transition: background 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover { background: #ff3652; transform: translateY(-1px); box-shadow: 0 12px 32px rgba(255, 36, 66, 0.42); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.04); color: #e2e8f0;
+      font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.22); color: #fff; }
+    .tag-mono {
+      padding: 5px 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03); font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+    }
+
+    /* About & Info Blocks */
+    .about-text { margin-top: 8px; font-size: 14.5px; line-height: 1.68; color: #cbd5e1; }
+    .trait-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .trait-btn {
+      padding: 7px 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04); color: #cbd5e1; font-family: var(--font-sans);
+      font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.18s ease;
+    }
+    .trait-btn:hover { border-color: rgba(255, 255, 255, 0.22); color: #fff; }
+    .trait-btn.active { background: var(--crimson); border-color: var(--crimson); color: #fff; box-shadow: 0 6px 18px rgba(255, 36, 66, 0.28); }
+    .trait-note {
+      margin-top: 12px; min-height: 54px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.09);
+      background: #0d1017; padding: 12px 14px; font-size: 13px; line-height: 1.55; color: #cbd5e1;
+    }
+
+    .skill-group-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 9px; }
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-primary {
+      padding: 7px 13px; border-radius: 12px; border: 1px solid rgba(255, 36, 66, 0.38);
+      background: rgba(255, 36, 66, 0.12); font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: #fff;
+    }
+    .pill-domain {
+      padding: 7px 13px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04); font-size: 12.5px; font-weight: 500; color: #e2e8f0;
+    }
+
+    .meta-split { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .lang-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .mini-row {
+      display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.07); background: #0d1017; font-size: 12px;
+    }
+    .mini-row-label { font-size: 11px; color: var(--muted); }
+    .mini-row-val { font-weight: 600; color: #f1f5f9; }
+
+    /* Standalone Experience Cards */
+    .exp-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .exp-tag {
+      padding: 3px 9px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.1); font-family: var(--font-mono); font-size: 11px; color: var(--telemetry);
+    }
+    .exp-period { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+    .exp-org { font-size: 19px; font-weight: 700; margin-top: 6px; }
+    .exp-role { margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--solar); }
+    .exp-desc { margin-top: 10px; font-size: 13px; line-height: 1.62; color: #cbd5e1; }
+
+    /* ===== Refleks Arenası (Expanded & Detailed) ===== */
+    .arena-card { padding: 34px; }
+    .carbon-card {
+      background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(255, 255, 255, 0.025) 25%, #12161f 25%);
+      background-position: 6px 0, 6px 0, 0 0, 0 0; background-size: 12px 12px;
+    }
+    .carbon-card.drs-on { border-color: rgba(255, 36, 66, 0.72); box-shadow: 0 0 42px rgba(255, 36, 66, 0.24), inset 0 0 32px rgba(255, 107, 0, 0.11); }
+    .racing-stripe { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #ff2442, #ff6b00, #fbbf24); z-index: 3; }
+    .watermark-01 {
+      position: absolute; right: 24px; top: -22px; font-family: var(--font-display); font-size: 170px; font-weight: 700;
+      line-height: 1; color: rgba(255, 255, 255, 0.035); pointer-events: none; user-select: none; transition: color 0.3s ease;
+    }
+    .carbon-card.drs-on .watermark-01 { color: rgba(255, 36, 66, 0.17); }
+
+    .goat-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .goat-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .champ-badge {
+      padding: 3px 9px; border-radius: 8px; border: 1px solid rgba(255, 36, 66, 0.45);
+      background: rgba(255, 36, 66, 0.15); font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--crimson);
+    }
+    .goat-tag {
+      padding: 3px 10px; border-radius: 8px; border: 1px solid rgba(255, 107, 0, 0.38);
+      background: rgba(255, 107, 0, 0.12); font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: #fdba74;
+    }
+    .drs-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 14px;
+      border: 1px solid rgba(255, 36, 66, 0.45); background: rgba(255, 36, 66, 0.12); color: var(--crimson);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer; transition: all 0.22s ease;
+    }
+    .drs-btn:hover { background: rgba(255, 36, 66, 0.22); }
+    .drs-btn.active { background: var(--crimson); border-color: var(--crimson); color: #fff; box-shadow: 0 8px 24px rgba(255, 36, 66, 0.42); }
+
+    /* Live Arena Stats Strip */
+    .arena-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .stat-tile {
+      border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(11, 14, 20, 0.85);
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .stat-label { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+    .stat-val { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: #fff; }
+    .stat-val.volt { color: var(--volt); }
+    .stat-val.solar { color: var(--solar); }
+
+    .f1-grid { display: grid; grid-template-columns: 1.18fr 1.02fr 1.05fr; gap: 20px; align-items: stretch; }
+    .f1-panel {
+      border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(11, 14, 20, 0.92);
+      padding: 20px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .panel-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .panel-best { color: var(--volt); }
+    .panel-status { font-family: var(--font-mono); font-size: 12.5px; color: #cbd5e1; min-height: 20px; }
+    .panel-status strong { color: var(--volt); }
+    .panel-status .bad { color: var(--crimson); font-weight: 700; }
+
+    .lights-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
+    .light-pod {
+      background: #151924; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 14px;
+      padding: 13px 0; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .bulb { width: 22px; height: 22px; border-radius: 999px; background: #23141a; border: 1px solid #3c1c26; transition: all 0.08s ease; }
+    .light-pod.lit .bulb { background: #ff2442; border-color: #ff7a8d; box-shadow: 0 0 18px #ff2442, 0 0 6px #ff8a96 inset; }
+    .light-pod.go .bulb { background: var(--volt); border-color: #f3ff9c; box-shadow: 0 0 18px var(--volt); }
+
+    .react-btn {
+      width: 100%; padding: 13px 16px; border-radius: 14px; border: 1px solid #f4f6fa; background: #f4f6fa; color: #0a0c10;
+      font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: all 0.14s ease;
+    }
+    .react-btn:hover { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+    .react-btn.waiting { background: #181d29; border-color: var(--solar); color: var(--solar); }
+    .react-btn.go-now { background: var(--volt); border-color: var(--volt); color: #0a0c10; box-shadow: 0 0 22px rgba(217, 255, 0, 0.45); }
+
+    .history-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+    .hist-label { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-dim); margin-right: 2px; }
+    .hist-chip {
+      padding: 3px 8px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04); font-family: var(--font-mono); font-size: 11px; color: #e2e8f0;
+    }
+    .hist-chip.best { border-color: rgba(217, 255, 0, 0.45); color: var(--volt); background: rgba(217, 255, 0, 0.08); }
+    .kbd-hint { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-dim); }
+    .kbd-hint kbd { padding: 1px 6px; border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.15); background: #151924; color: #e2e8f0; }
+
+    /* Pit stop click test */
+    .click-pad {
+      position: relative; flex: 1; min-height: 165px; width: 100%; border-radius: 16px;
+      border: 1px dashed rgba(255, 107, 0, 0.5); background: radial-gradient(circle at 50% 50%, rgba(255, 107, 0, 0.14), transparent 72%), #10141c;
+      color: #fff; cursor: pointer; user-select: none; touch-action: manipulation;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.06s ease;
+    }
+    .click-pad:hover { border-color: var(--solar); }
+    .click-pad.running { border-style: solid; border-color: var(--solar); background: radial-gradient(circle at 50% 50%, rgba(255, 107, 0, 0.25), transparent 72%), #10141c; }
+    .click-pad.bump { transform: scale(0.97); }
+    .click-pad.cooldown { cursor: wait; opacity: 0.75; }
+    .click-count { font-family: var(--font-display); font-size: 48px; font-weight: 700; line-height: 1; }
+    .click-cps-live { font-family: var(--font-mono); font-size: 12px; color: var(--volt); min-height: 16px; }
+    .click-hint { font-family: var(--font-mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .time-bar { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .time-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--solar), var(--crimson)); transform-origin: left; transform: scaleX(1); }
+
+    /* Leaderboard */
+    .lb-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .lb-tab {
+      padding: 8px 8px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.03);
+      color: #cbd5e1; font-family: var(--font-mono); font-size: 11px; font-weight: 600; cursor: pointer; text-transform: uppercase;
+    }
+    .lb-tab.active { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+    .name-row { display: flex; gap: 6px; }
+    .name-row input {
+      flex: 1; min-width: 0; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0d1017; color: #fff; font-family: var(--font-mono); font-size: 12px; outline: none;
+    }
+    .name-row input:focus { border-color: var(--crimson); }
+    .name-row button {
+      padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255, 36, 66, 0.45); background: rgba(255, 36, 66, 0.15);
+      color: #fff; font-family: var(--font-mono); font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .name-row button:hover { background: var(--crimson); }
+    .pilot-line { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: #cbd5e1; }
+    .pilot-line b { color: var(--volt); }
+    .pilot-line button { background: none; border: none; color: var(--muted); font-family: var(--font-mono); font-size: 11px; cursor: pointer; text-decoration: underline; }
+    .lb-list { list-style: none; display: flex; flex-direction: column; gap: 5px; max-height: 260px; overflow-y: auto; }
+    .lb-row {
+      display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 10px;
+      font-family: var(--font-mono); font-size: 12px; background: rgba(255, 255, 255, 0.025); border: 1px solid transparent;
+    }
+    .lb-row .rk { color: var(--muted); font-weight: 700; }
+    .lb-row:nth-child(1) .rk { color: #fbbf24; }
+    .lb-row:nth-child(2) .rk { color: #cbd5e1; }
+    .lb-row:nth-child(3) .rk { color: #d97706; }
+    .lb-row .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #f1f5f9; }
+    .lb-row .sc { color: var(--volt); font-weight: 700; }
+    .lb-row.me { border-color: rgba(217, 255, 0, 0.4); background: rgba(217, 255, 0, 0.06); }
+    .lb-empty { font-family: var(--font-mono); font-size: 12px; color: var(--muted); padding: 10px 4px; }
+    .lb-source { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-dim); }
+
+    .telemetry-box {
+      border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(11, 14, 20, 0.88);
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 11px;
+    }
+    .telemetry-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    .telemetry-meta { display: inline-flex; align-items: center; gap: 10px; }
+    .sector-pill { padding: 2px 8px; border-radius: 6px; border: 1px solid rgba(168, 85, 247, 0.35); background: rgba(168, 85, 247, 0.12); color: #d8b4fe; font-size: 11px; }
+    .speed-val { font-size: 16px; font-weight: 700; color: #fff; transition: color 0.2s ease; }
+    .carbon-card.drs-on .speed-val { color: var(--crimson); }
+    .rpm-grid { display: grid; grid-template-columns: repeat(24, 1fr); gap: 5px; }
+    .rpm-seg { height: 10px; border-radius: 3px; background: rgba(255, 255, 255, 0.14); transition: all 0.22s ease; }
+    .rpm-seg.lit-green { background: #34d399; }
+    .rpm-seg.lit-orange { background: #ff6b00; }
+    .rpm-seg.lit-red { background: #ff2442; box-shadow: 0 0 10px rgba(255, 36, 66, 0.65); }
+
+    /* Standalone Social Cards (NO outer wrapper!) */
+    .social-card {
+      text-decoration: none; color: #fff; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .social-card.gh:hover { border-color: rgba(255, 255, 255, 0.35); }
+    .social-card.li:hover { border-color: rgba(56, 189, 248, 0.5); }
+    .social-card.ig:hover { border-color: rgba(244, 63, 94, 0.5); }
+    .social-card.tw:hover { border-color: rgba(168, 85, 247, 0.5); }
+    .social-top { display: flex; align-items: center; justify-content: space-between; }
+    .social-icon-box { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; border: 1px solid transparent; }
+    .social-icon-box.gh { color: #f8fafc; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); }
+    .social-icon-box.li { color: #38bdf8; background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.25); }
+    .social-icon-box.ig { color: #fb7185; background: rgba(244, 63, 94, 0.1); border-color: rgba(244, 63, 94, 0.25); }
+    .social-icon-box.tw { color: #c084fc; background: rgba(168, 85, 247, 0.1); border-color: rgba(168, 85, 247, 0.25); }
+    .arrow-chip {
+      width: 34px; height: 34px; border-radius: 11px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.03);
+      display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 15px; transition: all 0.2s ease;
+    }
+    .social-card:hover .arrow-chip { color: #fff; border-color: rgba(255, 255, 255, 0.25); }
+    .social-platform { font-size: 11.5px; color: var(--muted); }
+    .social-handle { font-family: var(--font-mono); font-size: 14px; font-weight: 600; color: #fff; margin: 2px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .social-desc { font-size: 11.5px; color: var(--muted-dim); }
+
+    .email-bar {
+      display: flex; align-items: center; gap: 10px; padding: 9px 10px 9px 14px; border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1); background: var(--surface);
+    }
+    .email-mailto { font-family: var(--font-mono); font-size: 12.5px; color: #e2e8f0; text-decoration: none; }
+    .email-mailto:hover { color: #fff; }
+    .copy-mini-btn {
+      padding: 6px 10px; border-radius: 10px; border: 1px solid rgba(255, 36, 66, 0.4); background: rgba(255, 36, 66, 0.12);
+      color: #fff; font-family: var(--font-mono); font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.18s ease;
+    }
+    .copy-mini-btn:hover { background: var(--crimson); }
+
+    footer { margin-top: 64px; }
+    .footer-bar {
+      text-align: center; padding: 16px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.02); font-family: var(--font-mono); font-size: 12px; color: var(--muted-dim);
+    }
+
+    .toast {
+      position: fixed; right: 24px; bottom: 24px; z-index: 60; display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 16px; border-radius: 16px; border: 1px solid rgba(255, 36, 66, 0.45); background: rgba(20, 24, 34, 0.96);
+      color: #fff; font-size: 13.5px; font-weight: 500; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); backdrop-filter: blur(16px);
+      opacity: 0; transform: translateY(14px) scale(0.96); pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast.show { opacity: 1; transform: none; }
+    .toast-check {
+      width: 22px; height: 22px; border-radius: 999px; background: rgba(255, 36, 66, 0.2); color: var(--crimson);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+    }
+
+    @media (max-width: 1024px) {
+      .info-row-top, .info-row-bottom { grid-template-columns: 1fr; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .arena-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .f1-grid { grid-template-columns: 1fr 1fr; }
+      .f1-grid .lb-panel { grid-column: 1 / -1; }
+      .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-body { grid-template-columns: 1fr; }
+      .emblem-box { display: none; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .card, .arena-card { padding: 22px; }
+      .f1-grid, .social-grid, .lang-pills { grid-template-columns: 1fr; }
+      .rpm-grid { grid-template-columns: repeat(14, 1fr); }
+      .rpm-seg:nth-child(n+15) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="container navbar-wrap">
+    <nav class="navbar" aria-label="Ana gezinme">
+      <a href="#top" class="brand">
+        <span class="brand-badge">BA<span class="brand-dot">.</span></span>
+        <span class="brand-name">Bayram Ali</span>
+      </a>
+      <div class="nav-links">
+        <a href="#hakkimda" data-i18n="nav.about">Hakkımda</a>
+        <a href="#deneyim" data-i18n="nav.exp">Deneyim</a>
+        <a href="#dunyam" data-i18n="nav.arena">Refleks Arenası</a>
+        <a href="#sosyal" data-i18n="nav.social">Sosyal Medya</a>
+      </div>
+      <div class="nav-right">
+        <button id="sfx-toggle" type="button" class="sfx-btn on" aria-pressed="true" title="Ses efektleri / Sound FX">🔊</button>
+        <div class="lang-switch" role="group" aria-label="Dil seçimi / Language">
+          <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <div class="clock-pill">
+          <span class="pulse-dot"></span>
+          <span>ANK</span>
+          <span id="nav-clock" style="color:#fff">--:--</span>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <main class="container page-sections">
+    <!-- SECTION 1: Standalone Hero -->
+    <section id="top" class="card" style="animation-delay:0.04s">
+      <div class="card-inner">
+        <div class="hero-top">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero.badge">OSTİM Teknik Üniversitesi • Yazılım Müh. 2. Sınıf</span>
+          </div>
+          <span class="eyebrow" style="color:var(--muted)"><span class="text-crimson">&gt;_</span> SW_ENG // 2026</span>
+        </div>
+
+        <div class="hero-body">
+          <div>
+            <h1 class="hero-title">Bayram Ali Deveci</h1>
+            <p class="hero-lead" data-i18n="hero.lead">
+              Oyun geliştirme, backend ve frontend disiplinlerini birleştirerek ölçeklenebilir, yüksek performanslı ve karakterli dijital deneyimler geliştiriyorum.
+            </p>
+          </div>
+          <button id="emblem-btn" type="button" class="emblem-box" aria-label="BA amblemi">
+            <span class="emblem-dot"></span>
+            <div class="emblem-mono">BA<span class="text-crimson">.</span></div>
+            <div class="emblem-sub">ANK // 01</div>
+          </button>
+        </div>
+
+        <div class="hero-footer">
+          <div class="cta-row">
+            <a href="#sosyal" class="btn-primary" data-i18n="hero.ctaSocial">Sosyal Medya &amp; Linkler ↘</a>
+            <a href="#dunyam" class="btn-secondary" data-i18n="hero.ctaArena">Refleks Arenası'na Git</a>
+          </div>
+          <span class="tag-mono" data-i18n="hero.loc">Ankara, Türkiye</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Separated Info Blocks -->
+    <section id="hakkimda" class="section-block">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="eyebrow text-crimson" data-i18n="s1.eyebrow">01 // HAKKIMDA &amp; BİLGİ</span>
+          <h2 class="section-title" data-i18n="s1.title">Profil &amp; Teknik Odak</h2>
+        </div>
+      </div>
+
+      <!-- Row A: Story + Tech Focus as 2 distinct cards -->
+      <div class="info-row-top">
+        <article class="card" style="animation-delay:0.08s">
+          <div class="card-inner">
+            <div>
+              <span class="eyebrow text-crimson" data-i18n="about.eyebrow">KISA HİKÂYEM</span>
+              <p class="about-text" data-i18n="about.text">
+                Selam, ben Bayram Ali. OSTİM Teknik Üniversitesi'nde Yazılım Mühendisliği 2. sınıf öğrencisiyim. Modern yazılım mimarisine odaklanıyor; backend, frontend ve oyun geliştirme alanlarında edindiğim pratik deneyimle hem sağlam hem de akıcı ürünler üretmeyi seviyorum.
+              </p>
+            </div>
+            <div>
+              <div class="trait-tabs" role="tablist" aria-label="İlgi alanları">
+                <button type="button" class="trait-btn active" data-trait="mimari" data-i18n="trait.mimari.label">Yazılım &amp; Mimari</button>
+                <button type="button" class="trait-btn" data-trait="oyun" data-i18n="trait.oyun.label">Oyun Geliştirme</button>
+                <button type="button" class="trait-btn" data-trait="f1" data-i18n="trait.f1.label">Formula 1</button>
+                <button type="button" class="trait-btn" data-trait="hsd" data-i18n="trait.hsd.label">Topluluk &amp; HSD</button>
+              </div>
+              <div id="trait-note" class="trait-note">Python/Django backend yapıları ve temiz frontend arayüzleriyle ölçeklenebilir uygulamalar geliştiriyorum.</div>
+            </div>
+          </div>
+        </article>
+
+        <article id="yetenekler" class="card" style="animation-delay:0.12s">
+          <div class="card-inner" style="justify-content:flex-start;gap:22px;">
+            <div>
+              <span class="eyebrow text-solar" data-i18n="skills.eyebrow">TEKNİK ALTYAPI</span>
+              <h3 style="font-size:21px;margin-top:6px;" data-i18n="skills.title">Kullandığım Araçlar</h3>
+            </div>
+            <div>
+              <div class="skill-group-label" data-i18n="skills.langs">Diller &amp; Çerçeveler</div>
+              <div class="pill-wrap">
+                <span class="pill-primary">Python</span>
+                <span class="pill-primary">Django</span>
+                <span class="pill-primary">HTML</span>
+                <span class="pill-primary">CSS</span>
+              </div>
+            </div>
+            <div>
+              <div class="skill-group-label" data-i18n="skills.domains">Çalışma Alanları</div>
+              <div class="pill-wrap">
+                <span class="pill-domain">Backend</span>
+                <span class="pill-domain">Frontend</span>
+                <span class="pill-domain" data-i18n="domain.gamedev">Oyun Geliştirme</span>
+                <span class="pill-domain" data-i18n="domain.algo">Algoritmalar</span>
+                <span class="pill-domain" data-i18n="domain.robotics">Robotik Yazılım</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Row B: Education + Languages & Location as 2 separate compact blocks -->
+      <div class="info-row-bottom">
+        <article class="card" style="padding:22px 26px;animation-delay:0.15s">
+          <div class="card-inner" style="gap:12px;">
+            <div class="meta-split">
+              <span class="eyebrow text-telemetry" data-i18n="edu.eyebrow">EĞİTİM</span>
+              <span class="tag-mono" data-i18n="edu.period">2024 – Devam</span>
+            </div>
+            <div>
+              <h3 style="font-size:19px;" data-i18n="edu.uni">OSTİM Teknik Üniversitesi</h3>
+              <p style="font-size:13.5px;color:var(--muted);margin-top:4px;" data-i18n="edu.dept">Yazılım Mühendisliği · 2. Sınıf Öğrencisi</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" style="padding:22px 26px;animation-delay:0.18s">
+          <div class="card-inner" style="gap:12px;">
+            <span class="eyebrow text-solar" data-i18n="langloc.eyebrow">DİLLER &amp; KONUM</span>
+            <div class="lang-pills">
+              <div class="mini-row"><span class="text-solar">&#9673;</span><div><div class="mini-row-val" data-i18n="lang.tr">Türkçe</div><div class="mini-row-label" data-i18n="lang.trLvl">Ana Dil</div></div></div>
+              <div class="mini-row"><span class="text-telemetry">&#9673;</span><div><div class="mini-row-val" data-i18n="lang.en">İngilizce</div><div class="mini-row-label" data-i18n="lang.enLvl">Teknik</div></div></div>
+              <div class="mini-row"><span class="text-crimson">&#9673;</span><div><div class="mini-row-val">Ankara</div><div class="mini-row-label" data-i18n="loc.country">Türkiye</div></div></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 3 Independent Floating Experience Cards (NO outer wrapper) -->
+    <section id="deneyim" class="section-block">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="eyebrow text-telemetry" data-i18n="s2.eyebrow">02 // DENEYİM &amp; TOPLULUK</span>
+          <h2 class="section-title" data-i18n="s2.title">Yolculuğum</h2>
+        </div>
+        <span class="tag-mono" data-i18n="s2.count">3 KAYIT · 2024–2026</span>
+      </div>
+
+      <div class="exp-grid">
+        <article class="card" style="animation-delay:0.12s">
+          <div class="card-inner" style="justify-content:flex-start;gap:12px;">
+            <div class="exp-card-top">
+              <span class="exp-tag" data-i18n="exp1.tag">Staj</span>
+              <span class="exp-period" data-i18n="exp1.period">Haziran 2026</span>
+            </div>
+            <div>
+              <h3 class="exp-org">Robotum Bilişim</h3>
+              <div class="exp-role" data-i18n="exp1.role">Yazılım &amp; Eğitim Stajyeri</div>
+            </div>
+            <p class="exp-desc" data-i18n="exp1.desc">
+              Temel algoritma yapıları, programlama mantığı ve robotik yazılım üzerine staj ve eğitim programını tamamladı; yeni başlayanlara uygulamalı kodlama atölyeleri ve algoritma eğitimleri verdi.
+            </p>
+          </div>
+        </article>
+
+        <article class="card" style="animation-delay:0.16s">
+          <div class="card-inner" style="justify-content:flex-start;gap:12px;">
+            <div class="exp-card-top">
+              <span class="exp-tag" data-i18n="exp2.tag">Topluluk</span>
+              <span class="exp-period" data-i18n="exp2.period">Güncel</span>
+            </div>
+            <div>
+              <h3 class="exp-org">Huawei Student Developers</h3>
+              <div class="exp-role" data-i18n="exp2.role">Proje Takımı Üyesi (HSD)</div>
+            </div>
+            <p class="exp-desc" data-i18n="exp2.desc">
+              Teknik atölyelere katılıyor, yazılım ve teknoloji projelerinde aktif ekip çalışması yürütüyor ve uygulamalı geliştirici etkinliklerine katkı sağlıyor.
+            </p>
+          </div>
+        </article>
+
+        <article class="card" style="animation-delay:0.2s">
+          <div class="card-inner" style="justify-content:flex-start;gap:12px;">
+            <div class="exp-card-top">
+              <span class="exp-tag" data-i18n="exp3.tag">Hackathon</span>
+              <span class="exp-period" data-i18n="exp3.period">Aralık 2024</span>
+            </div>
+            <div>
+              <h3 class="exp-org">HSD OSTİM Hackathon</h3>
+              <div class="exp-role" data-i18n="exp3.role">Organizasyon &amp; Katılımcı</div>
+            </div>
+            <p class="exp-desc" data-i18n="exp3.desc">
+              HSD topluluğu bünyesinde teknoloji etkinlikleri ve atölyeler düzenleyerek hackathon süreçlerinde ve devam eden öğrenci projelerinde aktif rol aldı.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Refleks Arenası (Expanded & Detailed, Max Verstappen references kept) -->
+    <section id="dunyam" class="section-block">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="eyebrow text-solar" data-i18n="s3.eyebrow">03 // ETKİLEŞİMLİ PİT ALANI</span>
+          <h2 class="section-title" data-i18n="s3.title">Refleks Arenası</h2>
+          <p class="section-sub" data-i18n="s3.sub">Işıklar sönünce tepki ver, 5 saniyede pit stop rekorunu kır ve kullanıcı adınla canlı sıralamaya gir.</p>
+        </div>
+        <span class="goat-tag">GOAT · MAX VERSTAPPEN #1</span>
+      </div>
+
+      <div id="f1-card" class="card arena-card carbon-card" style="animation-delay:0.22s">
+        <div class="racing-stripe" aria-hidden="true"></div>
+        <div class="watermark-01" aria-hidden="true">01</div>
+        <div class="card-inner" style="gap:22px;">
+          <div class="goat-header">
+            <div>
+              <div class="goat-title-row">
+                <h3 style="font-size:30px;" data-i18n="s3.title">Refleks Arenası</h3>
+                <span class="champ-badge">#1</span>
+                <span class="goat-tag">Max Verstappen Edition</span>
+              </div>
+              <p style="font-size:14px;color:#cbd5e1;margin-top:6px;" data-i18n="arena.lead">Hız, istikrar ve saf yarış zekâsı. Kendi rekorunu zorla — Space tuşuyla da refleks testi yapabilirsin.</p>
+            </div>
+            <button id="drs-toggle" type="button" class="drs-btn" aria-pressed="false">
+              <span>&#9889;</span><span id="drs-btn-label">DRS KAPALI</span>
+            </button>
+          </div>
+
+          <!-- Live Session Telemetry Stats -->
+          <div class="arena-stats">
+            <div class="stat-tile">
+              <span class="stat-label" data-i18n="stat.last">Son Refleks</span>
+              <span id="stat-last-react" class="stat-val">—</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label" data-i18n="stat.avg">Ort. (Son 5)</span>
+              <span id="stat-avg-react" class="stat-val volt">—</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label" data-i18n="stat.pit">Pit Stop Rekoru</span>
+              <span id="stat-best-click" class="stat-val solar">—</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label" data-i18n="stat.runs">Toplam Deneme</span>
+              <span id="stat-attempts" class="stat-val">0</span>
+            </div>
+          </div>
+
+          <div class="f1-grid">
+            <div class="f1-panel">
+              <div class="panel-head"><span data-i18n="reflex.title">Start Refleks Testi</span><span id="best-react" class="panel-best">EN İYİ: —</span></div>
+              <div id="lights-row" class="lights-row" aria-hidden="true">
+                <div class="light-pod"><span class="bulb"></span><span class="bulb"></span></div>
+                <div class="light-pod"><span class="bulb"></span><span class="bulb"></span></div>
+                <div class="light-pod"><span class="bulb"></span><span class="bulb"></span></div>
+                <div class="light-pod"><span class="bulb"></span><span class="bulb"></span></div>
+                <div class="light-pod"><span class="bulb"></span><span class="bulb"></span></div>
+              </div>
+              <button id="react-btn" type="button" class="react-btn">IŞIKLARI BAŞLAT</button>
+              <div id="react-status" class="panel-status">5 kırmızı ışık sönünce tıkla!</div>
+              <div id="react-history" class="history-row">
+                <span class="hist-label" data-i18n="reflex.laps">SON TURLAR:</span>
+                <span class="kbd-hint" data-i18n-html="reflex.space">Başlatmak için <kbd>Space</kbd> de çalışır</span>
+              </div>
+            </div>
+
+            <div class="f1-panel">
+              <div class="panel-head"><span data-i18n="pit.title">Pit Stop Hız Testi · 5 sn</span><span id="best-click" class="panel-best">EN İYİ: —</span></div>
+              <button id="click-pad" type="button" class="click-pad" aria-label="Hızlı tıklama alanı">
+                <span id="click-count" class="click-count">0</span>
+                <span id="click-cps-live" class="click-cps-live"></span>
+                <span id="click-hint" class="click-hint">Başlamak için tıkla</span>
+              </button>
+              <div class="time-bar"><div id="time-fill" class="time-fill"></div></div>
+              <div id="click-status" class="panel-status">5 saniyede kaç kez tıklayabilirsin?</div>
+            </div>
+
+            <div class="f1-panel lb-panel">
+              <div class="panel-head"><span data-i18n="lb.title">🏆 Sıralama</span><span id="lb-source" class="lb-source">yükleniyor…</span></div>
+              <div class="lb-tabs" role="tablist">
+                <button type="button" class="lb-tab active" data-game="reaction" data-i18n="lb.tabReflex">Refleks</button>
+                <button type="button" class="lb-tab" data-game="clicks">Pit Stop</button>
+              </div>
+              <form id="name-form" class="name-row" autocomplete="off">
+                <input id="name-input" maxlength="16" placeholder="Kullanıcı adın (2-16)" aria-label="Kullanıcı adı" />
+                <button type="submit" data-i18n="lb.save">KAYDET</button>
+              </form>
+              <div id="pilot-line" class="pilot-line" hidden>
+                <span><span data-i18n="lb.pilot">Pilot:</span> <b id="pilot-name"></b></span>
+                <button type="button" id="pilot-change" data-i18n="lb.change">değiştir</button>
+              </div>
+              <ol id="lb-list" class="lb-list"></ol>
+            </div>
+          </div>
+
+          <div class="telemetry-box">
+            <div class="telemetry-top">
+              <div class="telemetry-meta">
+                <span id="drs-caption">TELEMETRİ // VİTES 8</span>
+                <span id="sector-pill" class="sector-pill">MAX VERSTAPPEN #1</span>
+              </div>
+              <span id="speed-val" class="speed-val">312 KM/H</span>
+            </div>
+            <div id="rpm-grid" class="rpm-grid" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 4 Completely Independent Floating Social Cards -->
+    <section id="sosyal" class="section-block">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="eyebrow text-crimson" data-i18n="s4.eyebrow">04 // SOSYAL MEDYA</span>
+          <h2 class="section-title" data-i18n="s4.title">Beni Buralarda Bul</h2>
+          <p class="section-sub" data-i18n="s4.sub">Hesaplarıma tıklayarak doğrudan profilime gidebilirsin.</p>
+        </div>
+        <div class="email-bar">
+          <a href="mailto:bayramalid329@gmail.com" class="email-mailto">&#9993; bayramalid329@gmail.com</a>
+          <button id="copy-email-btn" type="button" class="copy-mini-btn" data-i18n="social.copy">Kopyala</button>
+        </div>
+      </div>
+
+      <div class="social-grid">
+        <a href="https://github.com/BayramAliDeveci" target="_blank" rel="noopener noreferrer" class="card social-card gh">
+          <div class="social-top">
+            <span class="social-icon-box gh" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></span>
+            <span class="arrow-chip" aria-hidden="true">&#8599;</span>
+          </div>
+          <div><div class="social-platform">GitHub</div><div class="social-handle">@BayramAliDeveci</div><div class="social-desc" data-i18n="social.gh">Kodlar, depolar ve projeler</div></div>
+        </a>
+
+        <a href="https://www.linkedin.com/in/bayram-ali-deveci-0a6b14386/" target="_blank" rel="noopener noreferrer" class="card social-card li">
+          <div class="social-top">
+            <span class="social-icon-box li" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></span>
+            <span class="arrow-chip" aria-hidden="true">&#8599;</span>
+          </div>
+          <div><div class="social-platform">LinkedIn</div><div class="social-handle">Bayram Ali Deveci</div><div class="social-desc" data-i18n="social.li">Yazılım yolculuğu &amp; profesyonel ağ</div></div>
+        </a>
+
+        <a href="https://www.instagram.com/ball_iw/?hl=tr" target="_blank" rel="noopener noreferrer" class="card social-card ig">
+          <div class="social-top">
+            <span class="social-icon-box ig" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></span>
+            <span class="arrow-chip" aria-hidden="true">&#8599;</span>
+          </div>
+          <div><div class="social-platform">Instagram</div><div class="social-handle">@ball_iw</div><div class="social-desc" data-i18n="social.ig">Günlük anlar &amp; güncellemeler</div></div>
+        </a>
+
+        <a href="https://www.twitch.tv/bayyamm" target="_blank" rel="noopener noreferrer" class="card social-card tw">
+          <div class="social-top">
+            <span class="social-icon-box tw" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2H3v16h5v4l4-4h5l4-4V2zm-10 9V7m5 4V7"/></svg></span>
+            <span class="arrow-chip" aria-hidden="true">&#8599;</span>
+          </div>
+          <div><div class="social-platform">Twitch</div><div class="social-handle">bayyamm</div><div class="social-desc" data-i18n="social.tw">Oyun, yayın ve sohbet</div></div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-bar" data-i18n="footer.text">© 2026 Bayram Ali Deveci — Kod, oyun ve hız tutkusuyla tasarlandı.</div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-check">&#10003;</span>
+    <span id="toast-text"></span>
+  </div>
+
+  <script>
+    // ---------- i18n (TR / EN) ----------
+    const I18N = {
+      tr: {
+        pageTitle: "Bayram Ali Deveci — Kişisel Vitrin",
+        "nav.about": "Hakkımda",
+        "nav.exp": "Deneyim",
+        "nav.arena": "Refleks Arenası",
+        "nav.social": "Sosyal Medya",
+        "hero.badge": "OSTİM Teknik Üniversitesi • Yazılım Müh. 2. Sınıf",
+        "hero.lead": "Oyun geliştirme, backend ve frontend disiplinlerini birleştirerek ölçeklenebilir, yüksek performanslı ve karakterli dijital deneyimler geliştiriyorum.",
+        "hero.ctaSocial": "Sosyal Medya & Linkler ↘",
+        "hero.ctaArena": "Refleks Arenası'na Git",
+        "hero.loc": "Ankara, Türkiye",
+        "s1.eyebrow": "01 // HAKKIMDA & BİLGİ",
+        "s1.title": "Profil & Teknik Odak",
+        "about.eyebrow": "KISA HİKÂYEM",
+        "about.text": "Selam, ben Bayram Ali. OSTİM Teknik Üniversitesi'nde Yazılım Mühendisliği 2. sınıf öğrencisiyim. Modern yazılım mimarisine odaklanıyor; backend, frontend ve oyun geliştirme alanlarında edindiğim pratik deneyimle hem sağlam hem de akıcı ürünler üretmeyi seviyorum.",
+        "trait.mimari.label": "Yazılım & Mimari",
+        "trait.mimari.note": "Python/Django backend yapıları ve temiz frontend arayüzleriyle ölçeklenebilir uygulamalar geliştiriyorum.",
+        "trait.oyun.label": "Oyun Geliştirme",
+        "trait.oyun.note": "Etkileşimli sistemler, oyun mekanikleri ve ekran başında yüksek tempolu rekabet.",
+        "trait.f1.label": "Formula 1",
+        "trait.f1.note": "Hız, strateji ve milisaniyelik kusursuzluk. Tek bir GOAT var: #1 Max Verstappen.",
+        "trait.hsd.label": "Topluluk & HSD",
+        "trait.hsd.note": "Huawei Student Developers proje takımı, teknik atölyeler ve hackathon projeleriyle birlikte üretmek.",
+        "skills.eyebrow": "TEKNİK ALTYAPI",
+        "skills.title": "Kullandığım Araçlar",
+        "skills.langs": "Diller & Çerçeveler",
+        "skills.domains": "Çalışma Alanları",
+        "domain.gamedev": "Oyun Geliştirme",
+        "domain.algo": "Algoritmalar",
+        "domain.robotics": "Robotik Yazılım",
+        "edu.eyebrow": "EĞİTİM",
+        "edu.period": "2024 – Devam",
+        "edu.uni": "OSTİM Teknik Üniversitesi",
+        "edu.dept": "Yazılım Mühendisliği · 2. Sınıf Öğrencisi",
+        "langloc.eyebrow": "DİLLER & KONUM",
+        "lang.tr": "Türkçe",
+        "lang.trLvl": "Ana Dil",
+        "lang.en": "İngilizce",
+        "lang.enLvl": "Teknik",
+        "loc.country": "Türkiye",
+        "s2.eyebrow": "02 // DENEYİM & TOPLULUK",
+        "s2.title": "Yolculuğum",
+        "s2.count": "3 KAYIT · 2024–2026",
+        "exp1.tag": "Staj",
+        "exp1.period": "Haziran 2026",
+        "exp1.role": "Yazılım & Eğitim Stajyeri",
+        "exp1.desc": "Temel algoritma yapıları, programlama mantığı ve robotik yazılım üzerine staj ve eğitim programını tamamladı; yeni başlayanlara uygulamalı kodlama atölyeleri ve algoritma eğitimleri verdi.",
+        "exp2.tag": "Topluluk",
+        "exp2.period": "Güncel",
+        "exp2.role": "Proje Takımı Üyesi (HSD)",
+        "exp2.desc": "Teknik atölyelere katılıyor, yazılım ve teknoloji projelerinde aktif ekip çalışması yürütüyor ve uygulamalı geliştirici etkinliklerine katkı sağlıyor.",
+        "exp3.tag": "Hackathon",
+        "exp3.period": "Aralık 2024",
+        "exp3.role": "Organizasyon & Katılımcı",
+        "exp3.desc": "HSD topluluğu bünyesinde teknoloji etkinlikleri ve atölyeler düzenleyerek hackathon süreçlerinde ve devam eden öğrenci projelerinde aktif rol aldı.",
+        "s3.eyebrow": "03 // ETKİLEŞİMLİ PİT ALANI",
+        "s3.title": "Refleks Arenası",
+        "s3.sub": "Işıklar sönünce tepki ver, 5 saniyede pit stop rekorunu kır ve kullanıcı adınla canlı sıralamaya gir.",
+        "arena.lead": "Hız, istikrar ve saf yarış zekâsı. Kendi rekorunu zorla — Space tuşuyla da refleks testi yapabilirsin.",
+        "stat.last": "Son Refleks",
+        "stat.avg": "Ort. (Son 5)",
+        "stat.pit": "Pit Stop Rekoru",
+        "stat.runs": "Toplam Deneme",
+        "reflex.title": "Start Refleks Testi",
+        "reflex.laps": "SON TURLAR:",
+        "reflex.space": "Başlatmak için <kbd>Space</kbd> de çalışır",
+        "pit.title": "Pit Stop Hız Testi · 5 sn",
+        "lb.title": "🏆 Sıralama",
+        "lb.tabReflex": "Refleks",
+        "lb.save": "KAYDET",
+        "lb.pilot": "Pilot:",
+        "lb.change": "değiştir",
+        "lb.placeholder": "Kullanıcı adın (2-16)",
+        "s4.eyebrow": "04 // SOSYAL MEDYA",
+        "s4.title": "Beni Buralarda Bul",
+        "s4.sub": "Hesaplarıma tıklayarak doğrudan profilime gidebilirsin.",
+        "social.copy": "Kopyala",
+        "social.gh": "Kodlar, depolar ve projeler",
+        "social.li": "Yazılım yolculuğu & profesyonel ağ",
+        "social.ig": "Günlük anlar & güncellemeler",
+        "social.tw": "Oyun, yayın ve sohbet",
+        "footer.text": "© 2026 Bayram Ali Deveci — Kod, oyun ve hız tutkusuyla tasarlandı.",
+        // Dynamic UI
+        drsOn: "DRS AÇIK",
+        drsOff: "DRS KAPALI",
+        telOn: '"SIMPLY LOVELY." // TAM GAZ DEVAM',
+        telOff: "TELEMETRİ // VİTES 8",
+        secOn: "MOR SEKTÖR · DRS",
+        secOff: "MAX VERSTAPPEN #1",
+        bestPrefix: "EN İYİ:",
+        clickUnit: "tık",
+        cpsUnit: "tık/sn",
+        secLeft: "sn kaldı",
+        startLights: "IŞIKLARI BAŞLAT",
+        wait: "BEKLE...",
+        goBtn: "BAS! GO!",
+        tryAgain: "TEKRAR DENE",
+        reactIdle: "5 kırmızı ışık sönünce tıkla!",
+        reactWait: "Işıklar yanıyor, erken basma!",
+        reactGo: "IŞIKLAR SÖNDÜ! ŞİMDİ BAS!",
+        reactJump: "ERKEN ÇIKIŞ! Ceza aldın.",
+        reactSuspect: "Şüpheli hızlı — geçersiz.",
+        reactLate: "çok geç kaldın!",
+        gradeVer: "VERSTAPPEN REFLEKSİ!",
+        gradePole: "POLE POZİSYONU!",
+        gradeGood: "İYİ ÇIKIŞ!",
+        gradeMore: "BİR TUR DAHA!",
+        pitStart: "Başlamak için tıkla",
+        pitRetry: "Tekrar için tıkla",
+        pitDone: "Tur tamamlandı",
+        pitIdle: "5 saniyede kaç kez tıklayabilirsin?",
+        pitGo: "Tıkla tıkla tıkla!",
+        pitRec: "PİT EKİBİ REKORU!",
+        pit19: "1.9 SN'LİK PİT STOP!",
+        pitFast: "HIZLI EKİP!",
+        pitWarm: "ISINMA TURU.",
+        srcLive: "● canlı · herkes",
+        srcLocal: "○ yerel · bu cihaz",
+        lbEmpty: "Henüz kimse yok — ilk sen ol!",
+        toastMail: "bayramalid329@gmail.com panoya kopyalandı!",
+        toastNeedName: "Sıralamaya girmek için kullanıcı adını yaz!",
+        toastBadName: "Kullanıcı adı 2-16 karakter olmalı (harf, rakam, _ . -).",
+        toastWelcome: (p) => `Hoş geldin pilot ${p}!`,
+        toastRank: (r, p) => `Sıralamada ${r}. sıradasın, ${p}!`,
+        fmtClicks: (s) => `${s} tık · ${(s / 5).toFixed(1)}/sn`,
+      },
+      en: {
+        pageTitle: "Bayram Ali Deveci — Personal Showcase",
+        "nav.about": "About",
+        "nav.exp": "Experience",
+        "nav.arena": "Reflex Arena",
+        "nav.social": "Socials",
+        "hero.badge": "OSTİM Technical University • Software Eng. Sophomore",
+        "hero.lead": "Bridging game development, backend, and frontend systems to build scalable, high-performance, and distinctive digital experiences.",
+        "hero.ctaSocial": "Socials & Links ↘",
+        "hero.ctaArena": "Go to Reflex Arena",
+        "hero.loc": "Ankara, Turkey",
+        "s1.eyebrow": "01 // ABOUT & INFO",
+        "s1.title": "Profile & Tech Focus",
+        "about.eyebrow": "SHORT STORY",
+        "about.text": "Hi, I'm Bayram Ali — a 2nd-year Software Engineering student at OSTİM Technical University. I focus on modern software architecture, combining hands-on experience across backend, frontend, and game development to build clean, fast, and engaging products.",
+        "trait.mimari.label": "Software & Architecture",
+        "trait.mimari.note": "Building scalable applications with Python/Django backends and crisp, modern frontend interfaces.",
+        "trait.oyun.label": "Game Dev",
+        "trait.oyun.note": "Interactive systems, game mechanics, and high-tempo competitive energy.",
+        "trait.f1.label": "Formula 1",
+        "trait.f1.note": "Speed, strategy, and millisecond precision. Only one GOAT: #1 Max Verstappen.",
+        "trait.hsd.label": "Community & HSD",
+        "trait.hsd.note": "Building together through Huawei Student Developers project teams, workshops, and hackathons.",
+        "skills.eyebrow": "TECH STACK",
+        "skills.title": "Tools & Technologies",
+        "skills.langs": "Languages & Frameworks",
+        "skills.domains": "Focus Areas",
+        "domain.gamedev": "Game Development",
+        "domain.algo": "Algorithms",
+        "domain.robotics": "Robotics Software",
+        "edu.eyebrow": "EDUCATION",
+        "edu.period": "2024 – Present",
+        "edu.uni": "OSTİM Technical University",
+        "edu.dept": "Software Engineering · Sophomore",
+        "langloc.eyebrow": "LANGUAGES & LOCATION",
+        "lang.tr": "Turkish",
+        "lang.trLvl": "Native",
+        "lang.en": "English",
+        "lang.enLvl": "Technical",
+        "loc.country": "Turkey",
+        "s2.eyebrow": "02 // EXPERIENCE & COMMUNITY",
+        "s2.title": "My Journey",
+        "s2.count": "3 ENTRIES · 2024–2026",
+        "exp1.tag": "Internship",
+        "exp1.period": "June 2026",
+        "exp1.role": "Software & Training Intern",
+        "exp1.desc": "Completed a comprehensive internship focused on core algorithm structures, programming logic, and robotics software; later led hands-on coding workshops and algorithm training sessions for beginners.",
+        "exp2.tag": "Community",
+        "exp2.period": "Present",
+        "exp2.role": "Project Team Member (HSD)",
+        "exp2.desc": "Active member of the Huawei Student Developers project team, participating in technical workshops, collaborating on software projects, and contributing to hands-on developer events.",
+        "exp3.tag": "Hackathon",
+        "exp3.period": "December 2024",
+        "exp3.role": "Organizer & Participant",
+        "exp3.desc": "Contributed to the HSD community by organizing tech events and workshops, taking an active role in hackathons and ongoing student software projects.",
+        "s3.eyebrow": "03 // INTERACTIVE PITWALL",
+        "s3.title": "Reflex Arena",
+        "s3.sub": "React when the lights go out, break the 5-second pit stop record, and enter the live leaderboard with your username.",
+        "arena.lead": "Speed, consistency, and pure racing instinct. Push your own record — Spacebar also works for the reflex test.",
+        "stat.last": "Last Reflex",
+        "stat.avg": "Avg (Last 5)",
+        "stat.pit": "Pit Stop Best",
+        "stat.runs": "Total Runs",
+        "reflex.title": "Start Reflex Test",
+        "reflex.laps": "LAST LAPS:",
+        "reflex.space": "Press <kbd>Space</kbd> to start too",
+        "pit.title": "Pit Stop Speed Test · 5s",
+        "lb.title": "🏆 Leaderboard",
+        "lb.tabReflex": "Reflex",
+        "lb.save": "SAVE",
+        "lb.pilot": "Driver:",
+        "lb.change": "change",
+        "lb.placeholder": "Username (2-16)",
+        "s4.eyebrow": "04 // SOCIAL MEDIA",
+        "s4.title": "Find Me Here",
+        "s4.sub": "Click any card to jump directly to my profile.",
+        "social.copy": "Copy",
+        "social.gh": "Code, repos & projects",
+        "social.li": "Software journey & network",
+        "social.ig": "Daily moments & updates",
+        "social.tw": "Gaming, streams & chat",
+        "footer.text": "© 2026 Bayram Ali Deveci — Built with code, gaming, and speed.",
+        // Dynamic UI
+        drsOn: "DRS OPEN",
+        drsOff: "DRS OFF",
+        telOn: '"SIMPLY LOVELY." // FULL THROTTLE',
+        telOff: "TELEMETRY // GEAR 8",
+        secOn: "PURPLE SECTOR · DRS",
+        secOff: "MAX VERSTAPPEN #1",
+        bestPrefix: "BEST:",
+        clickUnit: "clicks",
+        cpsUnit: "cps",
+        secLeft: "s left",
+        startLights: "START LIGHTS",
+        wait: "WAIT...",
+        goBtn: "CLICK! GO!",
+        tryAgain: "TRY AGAIN",
+        reactIdle: "Click when all 5 red lights go out!",
+        reactWait: "Lights are on — don't jump the start!",
+        reactGo: "LIGHTS OUT! CLICK NOW!",
+        reactJump: "JUMP START! Penalty applied.",
+        reactSuspect: "Suspiciously fast — invalid.",
+        reactLate: "way too late!",
+        gradeVer: "VERSTAPPEN REFLEX!",
+        gradePole: "POLE POSITION!",
+        gradeGood: "GREAT LAUNCH!",
+        gradeMore: "ONE MORE LAP!",
+        pitStart: "Click to start",
+        pitRetry: "Click to retry",
+        pitDone: "Run complete",
+        pitIdle: "How many clicks in 5 seconds?",
+        pitGo: "Click click click!",
+        pitRec: "PIT CREW RECORD!",
+        pit19: "1.9s PIT STOP!",
+        pitFast: "FAST CREW!",
+        pitWarm: "WARM-UP LAP.",
+        srcLive: "● live · global",
+        srcLocal: "○ local · this device",
+        lbEmpty: "No entries yet — be the first!",
+        toastMail: "bayramalid329@gmail.com copied to clipboard!",
+        toastNeedName: "Enter your username to join the leaderboard!",
+        toastBadName: "Username must be 2–16 chars (letters, numbers, _ . -).",
+        toastWelcome: (p) => `Welcome driver ${p}!`,
+        toastRank: (r, p) => `You're #${r} on the leaderboard, ${p}!`,
+        fmtClicks: (s) => `${s} clicks · ${(s / 5).toFixed(1)}/s`,
+      },
+    };
+
+    let lang = localStorage.getItem("ba-lang") === "en" ? "en" : "tr";
+    let activeTrait = "mimari";
+    let lastRemoteState = null;
+    const t = (key) => I18N[lang][key];
+
+    // ---------- Sound FX (Web Audio API, zero external files) ----------
+    let sfxEnabled = localStorage.getItem("ba-sfx") !== "off";
+    let audioCtx = null;
+    const sfxBtn = document.getElementById("sfx-toggle");
+
+    function renderSfxBtn() {
+      sfxBtn.classList.toggle("on", sfxEnabled);
+      sfxBtn.setAttribute("aria-pressed", String(sfxEnabled));
+      sfxBtn.textContent = sfxEnabled ? "🔊" : "🔇";
+    }
+    renderSfxBtn();
+    sfxBtn.addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      localStorage.setItem("ba-sfx", sfxEnabled ? "on" : "off");
+      renderSfxBtn();
+      if (sfxEnabled) playTone(680, 0.06, "triangle", 0.07);
+    });
+
+    function playTone(freq, dur = 0.06, type = "sine", vol = 0.06) {
+      if (!sfxEnabled) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function playRecordChime() {
+      playTone(587, 0.09, "triangle", 0.07);
+      setTimeout(() => playTone(784, 0.1, "triangle", 0.07), 85);
+      setTimeout(() => playTone(1046, 0.16, "triangle", 0.08), 170);
+    }
+
+    // ---------- Canvas Particle Sparks & Record Burst ----------
+    const fxCanvas = document.getElementById("fx-canvas");
+    const fxCtx = fxCanvas.getContext("2d");
+    const particles = [];
+    let fxRunning = false;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function resizeFx() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    resizeFx();
+    window.addEventListener("resize", resizeFx);
+
+    function spawnSparks(x, y, count = 12, colors = ["#ff2442", "#ff6b00", "#d9ff00", "#ffffff"]) {
+      if (reducedMotion) return;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.6;
+        const speed = 2.2 + Math.random() * 5.2;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          size: 2.2 + Math.random() * 3,
+          life: 1,
+          decay: 0.025 + Math.random() * 0.02,
+          color: colors[Math.floor(Math.random() * colors.length)],
+        });
+      }
+      if (!fxRunning) {
+        fxRunning = true;
+        requestAnimationFrame(stepFx);
+      }
+    }
+
+    function stepFx() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.14;
+        p.life -= p.decay;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        fxCtx.globalAlpha = p.life;
+        fxCtx.fillStyle = p.color;
+        fxCtx.fillRect(p.x, p.y, p.size, p.size);
+      }
+      fxCtx.globalAlpha = 1;
+      if (particles.length > 0) requestAnimationFrame(stepFx);
+      else fxRunning = false;
+    }
+
+    // ---------- Scroll Progress Bar & Scroll-Spy Nav ----------
+    const progressEl = document.getElementById("scroll-progress");
+    const navAnchors = Array.from(document.querySelectorAll(".nav-links a"));
+    const trackedSections = ["hakkimda", "deneyim", "dunyam", "sosyal"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    function updateScrollUI() {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progressEl.style.transform = `scaleX(${Math.min(1, window.scrollY / maxScroll)})`;
+
+      let activeId = "";
+      const marker = window.scrollY + 180;
+      trackedSections.forEach((sec) => {
+        if (sec.offsetTop <= marker) activeId = sec.id;
+      });
+      navAnchors.forEach((a) => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`);
+      });
+    }
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    // ---------- Magnetic Buttons + Ripple Burst ----------
+    document.querySelectorAll(".btn-primary, .btn-secondary, .drs-btn, .react-btn, .copy-mini-btn").forEach((btn) => {
+      btn.classList.add("ripple-host");
+      if (!reducedMotion) {
+        btn.addEventListener("mousemove", (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 4;
+          const dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 3;
+          btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+        });
+        btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
+      }
+      btn.addEventListener("click", (e) => {
+        playTone(520, 0.04, "triangle", 0.04);
+        const r = btn.getBoundingClientRect();
+        const ring = document.createElement("span");
+        const size = Math.max(r.width, r.height) * 0.65;
+        ring.className = "ripple-ring";
+        ring.style.width = ring.style.height = `${size}px`;
+        ring.style.left = `${(e.clientX || r.left + r.width / 2) - r.left - size / 2}px`;
+        ring.style.top = `${(e.clientY || r.top + r.height / 2) - r.top - size / 2}px`;
+        btn.appendChild(ring);
+        setTimeout(() => ring.remove(), 580);
+      });
+    });
+
+    // ---------- Subtle 3D Tilt on Experience & Social Cards ----------
+    if (!reducedMotion) {
+      document.querySelectorAll(".exp-grid .card, .social-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
+          const ry = ((e.clientX - r.left) / r.width - 0.5) * 5;
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+        });
+        card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+      });
+    }
+
+    // ---------- BA. Emblem Easter Egg & Interactive Skill Pills ----------
+    const emblemBtn = document.getElementById("emblem-btn");
+    if (emblemBtn) {
+      emblemBtn.addEventListener("click", () => {
+        emblemBtn.classList.remove("spin");
+        void emblemBtn.offsetWidth;
+        emblemBtn.classList.add("spin");
+        const r = emblemBtn.getBoundingClientRect();
+        spawnSparks(r.left + r.width / 2, r.top + r.height / 2, 18);
+        playRecordChime();
+        showToast(lang === "en" ? "Simply lovely. #1 — Full throttle!" : "Simply lovely. #1 — Tam gaz devam!");
+        setTimeout(() => emblemBtn.classList.remove("spin"), 500);
+      });
+    }
+
+    document.querySelectorAll(".pill-primary, .pill-domain").forEach((pill) => {
+      pill.addEventListener("click", (e) => {
+        pill.classList.add("pop");
+        setTimeout(() => pill.classList.remove("pop"), 150);
+        playTone(620 + Math.random() * 180, 0.045, "sine", 0.045);
+        spawnSparks(e.clientX, e.clientY, 8, ["#ff2442", "#ff6b00", "#38bdf8"]);
+      });
+    });
+
+    // ---------- Scroll Reveal ----------
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      const revealTargets = document.querySelectorAll(".section-block .card");
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add("in-view");
+              obs.unobserve(en.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      revealTargets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.95) {
+          el.classList.add("reveal");
+          obs.observe(el);
+        }
+      });
+    }
+
+    // ---------- General ----------
+    document.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mouse-x", `${e.clientX - r.left}px`);
+        card.style.setProperty("--mouse-y", `${e.clientY - r.top}px`);
+      });
+    });
+
+    function updateClock() {
+      document.getElementById("nav-clock").textContent = new Intl.DateTimeFormat("tr-TR", {
+        timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit", hour12: false,
+      }).format(new Date());
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    const traitBtns = document.querySelectorAll(".trait-btn");
+    const traitNote = document.getElementById("trait-note");
+    function renderTraitNote() {
+      traitNote.textContent = t(`trait.${activeTrait}.note`);
+    }
+    traitBtns.forEach((btn) => btn.addEventListener("click", () => {
+      traitBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeTrait = btn.dataset.trait;
+      renderTraitNote();
+    }));
+
+    document.getElementById("copy-email-btn").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText("bayramalid329@gmail.com"); } catch (e) {}
+      showToast(t("toastMail"));
+    });
+
+    // ---------- DRS + RPM ----------
+    const RPM_SEGS = 24;
+    const rpmGrid = document.getElementById("rpm-grid");
+    const drsCard = document.getElementById("f1-card");
+    const drsBtn = document.getElementById("drs-toggle");
+    const sectorPill = document.getElementById("sector-pill");
+    let drsOn = false;
+    for (let i = 0; i < RPM_SEGS; i++) { const s = document.createElement("div"); s.className = "rpm-seg"; rpmGrid.appendChild(s); }
+    function renderRpm(level) {
+      const active = level ?? (drsOn ? RPM_SEGS : 15);
+      rpmGrid.querySelectorAll(".rpm-seg").forEach((seg, i) => {
+        seg.className = "rpm-seg";
+        if (i < active) seg.classList.add(i >= 18 ? "lit-red" : i >= 11 ? "lit-orange" : "lit-green");
+      });
+    }
+    function renderDrs() {
+      drsCard.classList.toggle("drs-on", drsOn);
+      drsBtn.classList.toggle("active", drsOn);
+      drsBtn.setAttribute("aria-pressed", String(drsOn));
+      document.getElementById("drs-btn-label").textContent = drsOn ? t("drsOn") : t("drsOff");
+      document.getElementById("speed-val").textContent = drsOn ? "341 KM/H" : "312 KM/H";
+      const cap = document.getElementById("drs-caption");
+      cap.textContent = drsOn ? t("telOn") : t("telOff");
+      cap.style.color = drsOn ? "var(--volt)" : "var(--muted)";
+      sectorPill.textContent = drsOn ? t("secOn") : t("secOff");
+      renderRpm();
+    }
+    drsBtn.addEventListener("click", () => {
+      drsOn = !drsOn;
+      renderDrs();
+      playTone(drsOn ? 840 : 380, 0.11, "sawtooth", 0.05);
+      if (drsOn) {
+        const r = drsBtn.getBoundingClientRect();
+        spawnSparks(r.left + r.width / 2, r.top + r.height / 2, 16);
+      }
+    });
+
+    // ---------- Leaderboard (shared server, local fallback) ----------
+    const API = "/api/leaderboard";
+    const NAME_RE = /^[0-9A-Za-zÇĞİÖŞÜçğıöşü_.\- ]{2,16}$/;
+    const GAMES = {
+      reaction: { higher: false, fmt: (s) => `${s} ms` },
+      clicks: { higher: true, fmt: (s) => t("fmtClicks")(s) },
+    };
+    let pilot = localStorage.getItem("ba-pilot") || "";
+    let lbGame = "reaction";
+    let lastRows = [];
+    const pending = {};
+
+    function localBoard(game) {
+      try { return JSON.parse(localStorage.getItem("ba-lb-" + game)) || []; } catch (e) { return []; }
+    }
+    function localSubmit(game, name, score) {
+      const rows = localBoard(game);
+      const ex = rows.find((r) => r.name.toLocaleLowerCase("tr") === name.toLocaleLowerCase("tr"));
+      const better = (a, b) => (GAMES[game].higher ? a > b : a < b);
+      if (!ex) rows.push({ name, score }); else if (better(score, ex.score)) { ex.score = score; ex.name = name; }
+      rows.sort((a, b) => (GAMES[game].higher ? b.score - a.score : a.score - b.score));
+      localStorage.setItem("ba-lb-" + game, JSON.stringify(rows.slice(0, 10)));
+      return rows.slice(0, 10);
+    }
+    function setSource(remote) {
+      lastRemoteState = remote;
+      document.getElementById("lb-source").textContent = remote ? t("srcLive") : t("srcLocal");
+    }
+    async function fetchBoard(game) {
+      try {
+        const r = await fetch(`${API}?game=${game}`, { cache: "no-store" });
+        if (!r.ok) throw new Error();
+        setSource(true);
+        return await r.json();
+      } catch (e) { setSource(false); return localBoard(game); }
+    }
+    async function submitScore(game, score) {
+      if (!pilot) {
+        const prev = pending[game];
+        if (prev == null || (GAMES[game].higher ? score > prev : score < prev)) pending[game] = score;
+        showToast(t("toastNeedName"));
+        document.getElementById("name-input").focus();
+        return;
+      }
+      let rows;
+      try {
+        const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ game, name: pilot, score }) });
+        if (!r.ok) throw new Error();
+        rows = await r.json(); setSource(true);
+      } catch (e) { rows = localSubmit(game, pilot, score); setSource(false); }
+      if (game === lbGame) renderBoard(rows);
+      const rank = rows.findIndex((x) => x.name.toLocaleLowerCase("tr") === pilot.toLocaleLowerCase("tr"));
+      if (rank >= 0) showToast(t("toastRank")(rank + 1, pilot));
+    }
+    function renderBoard(rows) {
+      lastRows = rows;
+      const list = document.getElementById("lb-list");
+      list.innerHTML = "";
+      if (!rows.length) {
+        const li = document.createElement("li"); li.className = "lb-empty"; li.textContent = t("lbEmpty");
+        list.appendChild(li); return;
+      }
+      rows.forEach((row, i) => {
+        const li = document.createElement("li");
+        li.className = "lb-row" + (pilot && row.name.toLocaleLowerCase("tr") === pilot.toLocaleLowerCase("tr") ? " me" : "");
+        const rk = document.createElement("span"); rk.className = "rk"; rk.textContent = String(i + 1).padStart(2, "0");
+        const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = row.name;
+        const sc = document.createElement("span"); sc.className = "sc"; sc.textContent = GAMES[lbGame].fmt(row.score);
+        li.append(rk, nm, sc); list.appendChild(li);
+      });
+    }
+    async function loadBoard() { renderBoard(await fetchBoard(lbGame)); }
+
+    document.querySelectorAll(".lb-tab").forEach((tab) => tab.addEventListener("click", () => {
+      document.querySelectorAll(".lb-tab").forEach((b) => b.classList.toggle("active", b === tab));
+      lbGame = tab.dataset.game; loadBoard();
+    }));
+
+    function renderPilot() {
+      document.getElementById("name-form").hidden = !!pilot;
+      document.getElementById("pilot-line").hidden = !pilot;
+      document.getElementById("pilot-name").textContent = pilot;
+    }
+    document.getElementById("name-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("name-input").value.trim().replace(/\s+/g, " ");
+      if (!NAME_RE.test(val)) { showToast(t("toastBadName")); return; }
+      pilot = val; localStorage.setItem("ba-pilot", pilot); renderPilot();
+      showToast(t("toastWelcome")(pilot));
+      Object.keys(pending).forEach((g) => { const s = pending[g]; delete pending[g]; submitScore(g, s); });
+      loadBoard();
+    });
+    document.getElementById("pilot-change").addEventListener("click", () => {
+      document.getElementById("name-input").value = pilot;
+      pilot = ""; localStorage.removeItem("ba-pilot"); renderPilot(); loadBoard();
+      document.getElementById("name-input").focus();
+    });
+    renderPilot();
+    loadBoard();
+    setInterval(() => { if (document.visibilityState === "visible") loadBoard(); }, 15000);
+
+    // ---------- Session Stats & Reflex History ----------
+    const statLastReact = document.getElementById("stat-last-react");
+    const statAvgReact = document.getElementById("stat-avg-react");
+    const statBestClick = document.getElementById("stat-best-click");
+    const statAttempts = document.getElementById("stat-attempts");
+    const reactHistoryEl = document.getElementById("react-history");
+    let reactHistory = [];
+    let totalAttempts = 0;
+
+    function updateStats() {
+      statAttempts.textContent = String(totalAttempts);
+      if (reactHistory.length) {
+        const last = reactHistory[reactHistory.length - 1];
+        const avg = Math.round(reactHistory.reduce((a, b) => a + b, 0) / reactHistory.length);
+        const minVal = Math.min(...reactHistory);
+        statLastReact.textContent = `${last} ms`;
+        statAvgReact.textContent = `${avg} ms`;
+        reactHistoryEl.innerHTML = `<span class="hist-label">${t("reflex.laps")}</span>`;
+        reactHistory.forEach((v) => {
+          const sp = document.createElement("span");
+          sp.className = "hist-chip" + (v === minVal ? " best" : "");
+          sp.textContent = `${v}ms`;
+          reactHistoryEl.appendChild(sp);
+        });
+      } else {
+        reactHistoryEl.innerHTML = `<span class="hist-label">${t("reflex.laps")}</span><span class="kbd-hint">${t("reflex.space")}</span>`;
+      }
+      if (bestClicks) statBestClick.textContent = `${bestClicks} ${t("clickUnit")}`;
+    }
+
+    // ---------- Reflex test ----------
+    const pods = document.querySelectorAll("#lights-row .light-pod");
+    const reactBtn = document.getElementById("react-btn");
+    const reactStatus = document.getElementById("react-status");
+    let reactState = "idle", reactTimers = [], goTs = 0;
+    let bestReact = Number(localStorage.getItem("ba-best-reaction")) || null;
+    const bestReactEl = document.getElementById("best-react");
+    const clearReact = () => { reactTimers.forEach(clearTimeout); reactTimers = []; };
+    const resetLights = () => pods.forEach((p) => p.classList.remove("lit", "go"));
+
+    function triggerReflex() {
+      if (reactState === "idle") {
+        clearReact(); resetLights(); reactState = "sequence";
+        reactBtn.className = "react-btn waiting"; reactBtn.textContent = t("wait");
+        reactStatus.textContent = t("reactWait");
+        pods.forEach((pod, i) => reactTimers.push(setTimeout(() => { pod.classList.add("lit"); renderRpm(Math.round((RPM_SEGS / 5) * (i + 1))); playTone(440, 0.07, "square", 0.045); }, (i + 1) * 420)));
+        const delay = 5 * 420 + 650 + Math.floor(Math.random() * 1400);
+        reactTimers.push(setTimeout(() => {
+          resetLights(); pods.forEach((p) => p.classList.add("go"));
+          reactState = "go"; goTs = performance.now();
+          playTone(880, 0.14, "triangle", 0.07);
+          reactBtn.className = "react-btn go-now"; reactBtn.textContent = t("goBtn");
+          reactStatus.innerHTML = `<strong>${t("reactGo")}</strong>`;
+        }, delay));
+      } else if (reactState === "sequence") {
+        clearReact(); resetLights(); renderRpm(); reactState = "idle";
+        reactBtn.className = "react-btn"; reactBtn.textContent = t("tryAgain");
+        reactStatus.innerHTML = `<span class="bad">${t("reactJump")}</span>`;
+      } else {
+        const ms = Math.round(performance.now() - goTs);
+        reactState = "idle"; resetLights(); renderRpm();
+        reactBtn.className = "react-btn"; reactBtn.textContent = t("tryAgain");
+        if (ms < 80) { reactStatus.innerHTML = `<span class="bad">${t("reactSuspect")}</span>`; return; }
+        if (ms > 3000) { reactStatus.textContent = `${ms} ms — ${t("reactLate")}`; return; }
+        totalAttempts++;
+        reactHistory = [...reactHistory, ms].slice(-5);
+        if (!bestReact || ms < bestReact) {
+          bestReact = ms; localStorage.setItem("ba-best-reaction", ms); bestReactEl.textContent = `${t("bestPrefix")} ${ms} MS`;
+          const r = reactBtn.getBoundingClientRect();
+          spawnSparks(r.left + r.width / 2, r.top, 26);
+          playRecordChime();
+        }
+        updateStats();
+        const grade = ms < 220 ? t("gradeVer") : ms < 300 ? t("gradePole") : ms < 400 ? t("gradeGood") : t("gradeMore");
+        reactStatus.innerHTML = `<strong>${ms} ms</strong> — ${grade}`;
+        submitScore("reaction", ms);
+      }
+    }
+
+    reactBtn.addEventListener("click", triggerReflex);
+    window.addEventListener("keydown", (e) => {
+      if (e.code !== "Space" || e.repeat) return;
+      const tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON" || tag === "A") return;
+      const rect = drsCard.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        e.preventDefault();
+        triggerReflex();
+      }
+    });
+
+    // ---------- Pit stop click speed test ----------
+    const DURATION = 5000;
+    const pad = document.getElementById("click-pad");
+    const countEl = document.getElementById("click-count");
+    const cpsLiveEl = document.getElementById("click-cps-live");
+    const hintEl = document.getElementById("click-hint");
+    const fillEl = document.getElementById("time-fill");
+    const clickStatus = document.getElementById("click-status");
+    const bestClickEl = document.getElementById("best-click");
+    let clickState = "idle", clicks = 0, clickStart = 0, rafId = 0;
+    let bestClicks = Number(localStorage.getItem("ba-best-clicks")) || null;
+
+    function tick() {
+      const elapsed = Math.max(100, performance.now() - clickStart);
+      const left = Math.max(0, DURATION - elapsed);
+      fillEl.style.transform = `scaleX(${left / DURATION})`;
+      hintEl.textContent = `${(left / 1000).toFixed(1)} ${t("secLeft")}`;
+      cpsLiveEl.textContent = `${(clicks / (elapsed / 1000)).toFixed(1)} ${t("cpsUnit")}`;
+      if (left <= 0) return finishClicks();
+      rafId = requestAnimationFrame(tick);
+    }
+    function finishClicks() {
+      cancelAnimationFrame(rafId);
+      clickState = "cooldown"; pad.classList.remove("running"); pad.classList.add("cooldown");
+      const cps = (clicks / 5).toFixed(1);
+      cpsLiveEl.textContent = `${cps} ${t("cpsUnit")}`;
+      hintEl.textContent = t("pitDone");
+      const grade = clicks >= 50 ? t("pitRec") : clicks >= 35 ? t("pit19") : clicks >= 25 ? t("pitFast") : t("pitWarm");
+      clickStatus.innerHTML = `<strong>${clicks} ${t("clickUnit")}</strong> — ${grade}`;
+      if (clicks > 0) {
+        totalAttempts++;
+        if (!bestClicks || clicks > bestClicks) {
+          bestClicks = clicks; localStorage.setItem("ba-best-clicks", clicks); bestClickEl.textContent = `${t("bestPrefix")} ${clicks}`;
+          const r = pad.getBoundingClientRect();
+          spawnSparks(r.left + r.width / 2, r.top + r.height / 2, 26);
+          playRecordChime();
+        }
+        updateStats();
+        if (clicks <= 120) submitScore("clicks", clicks);
+      }
+      setTimeout(() => {
+        clickState = "idle"; pad.classList.remove("cooldown"); renderRpm();
+        hintEl.textContent = t("pitRetry");
+      }, 1200);
+    }
+    pad.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      if (clickState === "cooldown") return;
+      if (clickState === "idle") {
+        clickState = "running"; clicks = 0; clickStart = performance.now();
+        pad.classList.add("running"); clickStatus.textContent = t("pitGo");
+        rafId = requestAnimationFrame(tick);
+      }
+      clicks++;
+      countEl.textContent = clicks;
+      renderRpm(Math.min(RPM_SEGS, Math.round(clicks / 2)));
+      playTone(360 + Math.min(440, clicks * 8), 0.03, "triangle", 0.045);
+      spawnSparks(e.clientX, e.clientY, 5, ["#ff6b00", "#ff2442", "#d9ff00"]);
+      pad.classList.add("bump"); setTimeout(() => pad.classList.remove("bump"), 60);
+    });
+    pad.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") e.preventDefault(); });
+
+    // ---------- Apply Language Everywhere ----------
+    function applyLanguage(newLang) {
+      lang = newLang === "en" ? "en" : "tr";
+      localStorage.setItem("ba-lang", lang);
+      document.documentElement.lang = lang;
+      document.title = t("pageTitle");
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const active = btn.dataset.lang === lang;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const val = t(el.dataset.i18n);
+        if (typeof val === "string") el.textContent = val;
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const val = t(el.dataset.i18nHtml);
+        if (typeof val === "string") el.innerHTML = val;
+      });
+
+      document.getElementById("name-input").placeholder = t("lb.placeholder");
+      renderTraitNote();
+      renderDrs();
+      bestReactEl.textContent = bestReact ? `${t("bestPrefix")} ${bestReact} MS` : `${t("bestPrefix")} —`;
+      bestClickEl.textContent = bestClicks ? `${t("bestPrefix")} ${bestClicks}` : `${t("bestPrefix")} —`;
+      if (reactState === "idle") {
+        reactBtn.textContent = t("startLights");
+        reactStatus.textContent = t("reactIdle");
+      }
+      if (clickState === "idle") {
+        hintEl.textContent = t("pitStart");
+        clickStatus.textContent = t("pitIdle");
+      }
+      if (lastRemoteState !== null) setSource(lastRemoteState);
+      updateStats();
+      renderBoard(lastRows);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    applyLanguage(lang);
+
+    // ---------- 1. Dynamic Tab Title (when leaving/returning to tab) ----------
+    const AWAY_TITLES = {
+      tr: [
+        "🏎️ Pit'e dön, lastikler soğuyor!",
+        "👀 Sıralamadaki yerin tehlikede!",
+        "⚡ DRS açık kaldı, geri dön!",
+      ],
+      en: [
+        "🏎️ Box box! Tires are getting cold!",
+        "👀 Your leaderboard spot is in danger!",
+        "⚡ DRS left open — come back!",
+      ],
+    };
+    let awayIdx = 0;
+    let returnTitleTimer = null;
+
+    document.addEventListener("visibilitychange", () => {
+      clearTimeout(returnTitleTimer);
+      if (document.hidden) {
+        const list = AWAY_TITLES[lang] || AWAY_TITLES.tr;
+        document.title = list[awayIdx % list.length];
+        awayIdx++;
+      } else {
+        document.title = lang === "en" ? "🏁 Welcome back!" : "🏁 Tekrar hoş geldin!";
+        returnTitleTimer = setTimeout(() => {
+          document.title = t("pageTitle");
+        }, 1600);
+      }
+    });
+
+    // ---------- 2. Developer Console (F12) ASCII Art & Secret Commands ----------
+    (function initConsoleEasterEgg() {
+      const f1Ascii = [
+        "        __..--''``---....___   _..._    __",
+        "    _.-'    .-/\";  `        ``<._  ``-''_ `.   BA. // #1",
+        "   '---._  /   ;   __..--''`     `--..__    \\  OSTİM SW_ENG",
+        "         `\"`--\"`---'                   `---'\"",
+      ].join("\n");
+
+      console.log(
+        "%c" + f1Ascii,
+        "color:#ff2442;font-family:monospace;font-weight:bold;line-height:1.25;"
+      );
+      console.log(
+        "%c👀 Kodları karıştırdığını görüyorum!%c\nMeraklı bir geliştiricisin belli. İş birliği, proje veya sohbet için:\n✉ bayramalid329@gmail.com  |  github.com/BayramAliDeveci\n\n%cGizli komut: konsola simplyLovely() yazıp Enter'a bas 🏎️",
+        "background:#ff2442;color:#fff;padding:4px 10px;border-radius:6px;font-weight:bold;font-size:13px;",
+        "color:#cbd5e1;font-size:12px;line-height:1.6;",
+        "color:#d9ff00;font-family:monospace;font-size:12px;"
+      );
+
+      window.simplyLovely = function () {
+        drsOn = true;
+        renderDrs();
+        playRecordChime();
+        spawnSparks(window.innerWidth * 0.5, window.innerHeight * 0.35, 36);
+        showToast("🏎️ DU DU DU DU — MAX VERSTAPPEN! #1");
+        console.log("%c⚡ DRS AÇIK — 341 KM/H | SIMPLY LOVELY! #1", "color:#d9ff00;font-weight:bold;font-size:14px;");
+        return "Simply lovely. #1";
+      };
+    })();
+
+    // ---------- 3. Secret Keyboard Code ("max") ----------
+    let keyBuffer = "";
+    window.addEventListener("keydown", (e) => {
+      const tag = e.target && e.target.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key.length === 1) {
+        keyBuffer = (keyBuffer + e.key.toLowerCase()).slice(-5);
+        if (keyBuffer.endsWith("max")) {
+          keyBuffer = "";
+          drsOn = true;
+          renderDrs();
+          playRecordChime();
+          spawnSparks(window.innerWidth * 0.5, window.innerHeight * 0.4, 34);
+          showToast(lang === "en" ? "🏎️ DU DU DU DU — MAX VERSTAPPEN! #1" : "🏎️ DU DU DU DU — MAX VERSTAPPEN! #1");
+        }
+      }
+    });
+
+    // ---------- 4. Interactive Ankara Clock Status Pill ----------
+    const clockPill = document.querySelector(".clock-pill");
+    if (clockPill) {
+      clockPill.setAttribute("role", "button");
+      clockPill.setAttribute("tabindex", "0");
+      const showAnkaraMood = () => {
+        const hour = Number(
+          new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", hour: "2-digit", hour12: false }).format(new Date())
+        );
+        let msg;
+        if (lang === "en") {
+          msg =
+            hour < 6 ? "🌙 Ankara late-night shift: code & coffee mode"
+            : hour < 12 ? "☀️ Ankara morning: fresh start & algorithms"
+            : hour < 18 ? "💻 Ankara afternoon: building & studying"
+            : "🎮 Ankara evening: gaming, F1 & side projects";
+        } else {
+          msg =
+            hour < 6 ? "🌙 Ankara gece mesaisi: kod & kahve modu"
+            : hour < 12 ? "☀️ Ankara sabahı: taze başlangıç & algoritmalar"
+            : hour < 18 ? "💻 Ankara gündüzü: kodluyor & öğreniyor"
+            : "🎮 Ankara akşamı: oyun, F1 ve yan projeler";
+        }
+        playTone(640, 0.05, "triangle", 0.05);
+        showToast(msg);
+      };
+      clockPill.addEventListener("click", showAnkaraMood);
+      clockPill.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showAnkaraMood(); }
+      });
+    }
+
+    // ---------- 5. Footer Secret Hint (3 clicks -> F12 hint) ----------
+    let footerClicks = 0;
+    const footerBar = document.querySelector(".footer-bar");
+    if (footerBar) {
+      footerBar.style.cursor = "pointer";
+      footerBar.addEventListener("click", () => {
+        footerClicks++;
+        if (footerClicks >= 3) {
+          footerClicks = 0;
+          playTone(760, 0.07, "triangle", 0.05);
+          showToast(
+            lang === "en"
+              ? "👀 Psst! Open F12 Console — there's a secret waiting for you."
+              : "👀 F12 Geliştirici Konsoluna bak — orada sana küçük bir sürpriz var!"
+          );
+        }
+      });
+    }
+  </script>
+</body>
+</html>
