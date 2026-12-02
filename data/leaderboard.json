@@ -1,0 +1,18 @@
+{
+  "reaction": [
+    {
+      "name": "Raudi",
+      "score": 567
+    }
+  ],
+  "clicks": [
+    {
+      "name": "Raudi",
+      "score": 54
+    },
+    {
+      "name": "TestPilot",
+      "score": 2
+    }
+  ]
+}
